@@ -1,0 +1,104 @@
+import { useState } from "react";
+import { Plus, Minus, Star } from "lucide-react";
+
+const faqs = [
+  {
+    question: "What is Frontend Mentor, and how will it help me?",
+    answer:
+      "Frontend Mentor offers realistic coding challenges to help developers improve their frontend coding skills with projects in HTML, CSS, and JavaScript. It’s suitable for all levels and ideal for building a portfolio.",
+  },
+  {
+    question: "Is Frontend Mentor free?",
+    answer:
+      "Yes, Frontend Mentor offers both free and premium coding challenges, with the free option providing access to a wide range of projects suitable for all skill levels.",
+  },
+  {
+    question: "Can I use Frontend Mentor projects in my portfolio?",
+    answer:
+      "Yes, you can use projects completed on Frontend Mentor in your portfolio. It’s an excellent way to showcase your skills to potential employers.",
+  },
+  {
+    question: "How can I get help if I'm stuck on a challenge?",
+    answer:
+      "The Frontend Mentor community is very active. You can ask questions in the community Discord channels and get help from other developers.",
+  },
+];
+
+export default function FAQAccordion() {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  const toggleFAQ = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f9eeff] relative overflow-hidden font-sans">
+      <div className="absolute top-0 left-0 h-72 w-full bg-[url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center" />
+
+      <div className="relative z-10 flex min-h-screen items-center justify-center px-6 py-24">
+        <div className="w-full max-w-2xl rounded-3xl bg-white p-8 shadow-2xl md:p-10">
+          <div className="mb-8 flex items-center gap-5">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-fuchsia-600 text-white">
+              <Star className="h-6 w-6 fill-white" />
+            </div>
+
+            <h1 className="text-5xl font-bold text-[#301534]">FAQs</h1>
+          </div>
+
+          <div className="space-y-6">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+
+              return (
+                <div
+                  key={index}
+                  className="border-b border-[#f1e9f5] pb-6 last:border-none"
+                >
+                  <button
+                    onClick={() => toggleFAQ(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
+                    className="group flex w-full items-center justify-between gap-6 text-left focus:outline-none focus:ring-2 focus:ring-fuchsia-500 focus:ring-offset-4 rounded-lg"
+                  >
+                    <span className="text-lg font-semibold text-[#301534] transition-colors duration-200 group-hover:text-fuchsia-600">
+                      {faq.question}
+                    </span>
+
+                    <div
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
+                        isOpen
+                          ? "bg-[#301534] text-white"
+                          : "bg-fuchsia-600 text-white"
+                      }`}
+                    >
+                      {isOpen ? (
+                        <Minus className="h-4 w-4" />
+                      ) : (
+                        <Plus className="h-4 w-4" />
+                      )}
+                    </div>
+                  </button>
+
+                  <div
+                    id={`faq-answer-${index}`}
+                    className={`grid overflow-hidden transition-all duration-300 ease-in-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100 mt-5"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pr-10 text-base leading-7 text-[#8b6990]">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
